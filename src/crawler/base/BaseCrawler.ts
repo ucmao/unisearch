@@ -191,7 +191,7 @@ const PLATFORM_URL_PATTERNS: Record<string, (string | RegExp)[]> = {
   chinaso: [/chinaso\.com/i],
   arxiv: [/arxiv\.org/i],
   github_repositories: [/github\.com/i],
-  aihot: [/virxact\.com/i],
+  aihot: [/aihot\.news/i],
 };
 
 function isPlatformUrl(platform: string, url: string): boolean {

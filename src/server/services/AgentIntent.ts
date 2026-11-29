@@ -322,7 +322,7 @@ export function inferExcludedPlatforms(text: string): string[] {
     [/(?:中国搜索|国搜|chinaso\.com|chinaso)/i, 'chinaso'],
     [/(?:arXiv|arxiv\.org|论文库|学术论文|学术文献|科研论文)/i, 'arxiv'],
     [/(?:GitHub(?:仓库|趋势|热门项目)?|github\.com)/i, 'github_repositories'],
-    [/(?:AI\s*(?:HOT|资讯搜索|行业资讯|新闻|圈动态|热点|热榜|日报)|aihot\.virxact\.com)/i, 'aihot'],
+    [/(?:AI\s*(?:HOT|资讯搜索|行业资讯|新闻|圈动态|热点|热榜|日报)|aihot\.news)/i, 'aihot'],
     [/(?:DeepSeek|chat\.deepseek\.com)/i, 'deepseek'],
     [/(?:Kimi(?:\s*AI)?|kimi\.moonshot\.cn|kimi\.com)/i, 'kimi'],
     [/(?:豆包|Doubao|doubao\.com)/i, 'doubao'],
@@ -395,7 +395,7 @@ export function inferResearchPlatforms(text: string): string[] {
       [/(?:中国搜索|国搜|chinaso\.com|chinaso)/i, 'chinaso'],
       [/(?:arXiv|arxiv\.org|论文库|学术论文|学术文献|科研论文)/i, 'arxiv'],
       [/(?:GitHub(?:仓库|趋势|热门项目)?|github\.com)/i, 'github_repositories'],
-      [/(?:AI\s*(?:HOT|资讯搜索|行业资讯|新闻|圈动态|热点|热榜|日报)|aihot\.virxact\.com)/i, 'aihot'],
+      [/(?:AI\s*(?:HOT|资讯搜索|行业资讯|新闻|圈动态|热点|热榜|日报)|aihot\.news)/i, 'aihot'],
       [/(?:DeepSeek|chat\.deepseek\.com)/i, 'deepseek'],
       [/(?:Kimi(?:\s*AI)?|kimi\.moonshot\.cn|kimi\.com)/i, 'kimi'],
       [/(?:豆包|Doubao|doubao\.com)/i, 'doubao'],
@@ -618,7 +618,7 @@ export function localIntentDecision(text: string, context: IntentContext = {}): 
     return { action: 'live_answer', reply: '', query: value };
   }
   const currentFactPlatforms = inferResearchPlatforms(value);
-  const hasExplicitAiHotMention = /(?:AI\s*(?:HOT|资讯搜索|行业资讯|圈动态|热点|热榜|日报)|aihot\.virxact\.com)/i.test(value);
+  const hasExplicitAiHotMention = /(?:AI\s*(?:HOT|资讯搜索|行业资讯|圈动态|热点|热榜|日报)|aihot\.news)/i.test(value);
   if (CURRENT_FACT.test(value) && !PERSISTENT_RESEARCH.test(value)
     && (!currentFactPlatforms.length || (currentFactPlatforms.length === 1 && currentFactPlatforms[0] === 'aihot' && !hasExplicitAiHotMention))) {
     return { action: 'live_answer', reply: '', query: value };

@@ -14,8 +14,8 @@ test('AI HOT item and topic responses map into connector payloads', () => {
     title: '模型发布',
     summary: '模型能力更新。',
     source: { name: '示例媒体' },
-    links: { aihot: 'https://aihot.virxact.com/items/item-1', original: 'https://example.com/1' },
-    attribution: { name: 'AI HOT', url: 'https://aihot.virxact.com/items/item-1' },
+    links: { aihot: 'https://aihot.news/items/item-1', original: 'https://example.com/1' },
+    attribution: { name: 'AI HOT', url: 'https://aihot.news/items/item-1' },
     category: 'ai-models',
     score: 91,
   };
@@ -41,11 +41,11 @@ test('AI HOT daily and story responses retain provenance', () => {
     title: '日报条目',
     summary: '日报摘要',
     source: { name: '日报来源' },
-    links: { aihot: 'https://aihot.virxact.com/items/daily-1', original: 'https://example.com/daily-1' },
+    links: { aihot: 'https://aihot.news/items/daily-1', original: 'https://example.com/daily-1' },
   }, {
     date: '2026-07-29',
     generatedAt: '2026-07-29T00:00:00Z',
-    links: { aihot: 'https://aihot.virxact.com/dailies/2026-07-29' },
+    links: { aihot: 'https://aihot.news/daily/2026-07-29' },
   }, '模型', 2);
   assert.equal(daily.content_id, 'daily-1');
   assert.equal(daily.daily_date, '2026-07-29');
@@ -57,12 +57,12 @@ test('AI HOT daily and story responses retain provenance', () => {
     digest: '事件摘要',
     sourceCount: 2,
     reportCount: 1,
-    links: { aihot: 'https://aihot.virxact.com/stories/story-1' },
+    links: { aihot: 'https://aihot.news/story/story-1' },
     reports: [{
       title: '首篇报道',
       summary: '报道摘要',
       source: { name: '示例媒体' },
-      links: { aihot: 'https://aihot.virxact.com/items/report-1' },
+      links: { aihot: 'https://aihot.news/items/report-1' },
     }],
   });
   assert.equal(story.content_id, 'story-1');
@@ -72,9 +72,10 @@ test('AI HOT daily and story responses retain provenance', () => {
 
 test('AI HOT story target accepts public IDs and story URLs only', () => {
   assert.equal(normalizeAiHotStoryTarget('story-1'), 'story-1');
-  assert.equal(normalizeAiHotStoryTarget('https://aihot.virxact.com/stories/story-2'), 'story-2');
+  assert.equal(normalizeAiHotStoryTarget('https://aihot.news/story/story-2'), 'story-2');
+  assert.equal(normalizeAiHotStoryTarget('https://aihot.news/stories/story-3'), 'story-3');
   assert.throws(
-    () => normalizeAiHotStoryTarget('https://aihot.virxact.com/items/item-1'),
+    () => normalizeAiHotStoryTarget('https://aihot.news/items/item-1'),
     /story publicId/,
   );
 });

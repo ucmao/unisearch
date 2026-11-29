@@ -474,11 +474,11 @@ const aiHot: ConnectorManifest = {
     },
     {
       id: 'content_detail', label: '热点事件详情',
-      description: '根据 AI HOT story publicId 或 /stories/ 链接获取事件摘要、报道时间线、同线事件与相关事件。',
+      description: '根据 AI HOT story publicId 或 /story/、/stories/ 链接获取事件摘要、报道时间线、同线事件与相关事件。',
       runtimeMode: 'detail', budgetModel: 'single_target',
       inputFields: [
         {
-          key: 'specified_ids', label: 'Story ID 或链接', description: '填写 API 返回的 story publicId 或 AI HOT /stories/ 链接。',
+          key: 'specified_ids', label: 'Story ID 或链接', description: '填写 API 返回的 story publicId 或 AI HOT /story/、/stories/ 链接。',
           type: 'string_list', required: true, runtimeConfigKey: 'specified_ids',
         },
       ],

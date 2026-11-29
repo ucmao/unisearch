@@ -117,7 +117,7 @@ test('AI HOT mapper preserves attribution, source metrics and citations', () => 
     title: 'AI 模型动态',
     summary: '多个来源正在讨论该事件。',
     creator_name: '示例媒体',
-    content_url: 'https://aihot.virxact.com/items/hot-1',
+    content_url: 'https://aihot.news/items/hot-1',
     original_url: 'https://example.com/original',
     category: 'ai-models',
     score: 98,

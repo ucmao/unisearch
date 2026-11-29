@@ -738,7 +738,7 @@ export const PLATFORM_ENTRY_URLS: Record<string, string> = {
   chinaso: 'https://www.chinaso.com',
   arxiv: 'https://arxiv.org',
   github_repositories: 'https://github.com',
-  aihot: 'https://aihot.virxact.com',
+  aihot: 'https://aihot.news',
 };
 
 export async function openPlatformAuthWindow(platform: string, targetUrl?: string): Promise<boolean> {

@@ -4,7 +4,7 @@ import { systemHttpClient } from '../base/SystemHttpClient';
 import { activeConfig } from '../../tools/config';
 import { connectorOutput } from '../../connectors/output/connector-output';
 
-const API_BASE = 'https://aihot.virxact.com/api/v1';
+const API_BASE = 'https://aihot.news/api/v1';
 
 type JsonRecord = Record<string, any>;
 
@@ -37,7 +37,10 @@ async function getJson(url: string): Promise<JsonRecord> {
         autoCookie: false,
         maxRetries: 1,
         timeout: 12_000,
-        headers: { Accept: 'application/json' },
+        headers: {
+          Accept: 'application/json',
+          'Accept-Encoding': 'gzip, br',
+        },
       });
       if (!response.data || typeof response.data !== 'object') {
         throw new Error('AI HOT 返回了无效 JSON');
@@ -173,10 +176,10 @@ export function normalizeAiHotStoryTarget(value: string): string {
   }
   const url = new URL(target);
   const segments = url.pathname.split('/').filter(Boolean);
-  const storiesIndex = segments.lastIndexOf('stories');
-  const publicId = storiesIndex >= 0 ? segments[storiesIndex + 1] : '';
+  const storyIndex = Math.max(segments.lastIndexOf('story'), segments.lastIndexOf('stories'));
+  const publicId = storyIndex >= 0 ? segments[storyIndex + 1] : '';
   if (!publicId) {
-    throw new Error('请提供 AI HOT API 返回的 story publicId 或 /stories/ 链接；普通 /items/ 链接不能推导事件 ID');
+    throw new Error('请提供 AI HOT API 返回的 story publicId 或 /story/、/stories/ 链接；普通 /items/ 链接不能推导事件 ID');
   }
   return publicId;
 }
@@ -299,7 +302,7 @@ export class AiHotCrawler extends AbstractCrawler {
     const rawTargets = Array.isArray(activeConfig.AIHOT_SPECIFIED_ID_LIST)
       ? activeConfig.AIHOT_SPECIFIED_ID_LIST
       : [];
-    if (!rawTargets.length) throw new Error('请提供至少一个 AI HOT story publicId 或 /stories/ 链接');
+    if (!rawTargets.length) throw new Error('请提供至少一个 AI HOT story publicId 或 /story/、/stories/ 链接');
     for (const target of rawTargets) {
       const publicId = normalizeAiHotStoryTarget(String(target));
       const response = await getJson(`${API_BASE}/stories/${encodeURIComponent(publicId)}`);
